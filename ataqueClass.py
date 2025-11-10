@@ -5,8 +5,7 @@ listaAtaques = []
 nomesAtaques = ["lança", "espada", "desviar do inimigo", "sumonar força oculta", "bola de fogo"]
 
 def criarAtaque():
-    if player['exp']==0:
-         level = randint(0,10)
+    level = randint(0,10)
     ataque = {
         "nome": f"espada #{level}",
         "level": level,
@@ -53,7 +52,7 @@ def tipoAtaque():
     escolha =0
     print(f"{player['nome']} escolhe o ataque")
     for y in range(numeroDeAtaques):
-        if(listaAtaques[y]=="desviar do inimigo"):
+        if(listaAtaques[y]['tipo']=="desviar do inimigo"):
             print(f"{y+1} --- {listaAtaques[y]['tipo']} (o npc nao dara dano em voce)")
             return escolhas()
         else:
