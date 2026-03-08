@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 @dataclass
 class Player:
@@ -9,4 +9,8 @@ class Player:
     saude: int
     furtividade: int
     carisma: int
-    
+    hp: int = 30
+    hpMAX: int = 30
+    exp: int = 0
+    expMAX: int = 100
+    level: int = 1

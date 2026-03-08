@@ -1,4 +1,6 @@
-from funçõesPlayer import criarPlayer
+from funcoesPlayer import criarPlayer
+from npc import criarNPC
+from batalhaClass import iniciarBatalha
 
 def inicio():
     print("""
@@ -12,21 +14,32 @@ def inicio():
 
     player = criarPlayer()
 
-    print("""ao seu lado um companheiro olha para você
-    - você tá bem? - ele pergunta preocupadp
+    print("""
+    ao seu lado um companheiro olha para você
+    - você tá bem? - ele pergunta preocupado
     - eles estão em toda parte dessa ilha, se nadarmos rapido conseguimos ir para o barco
     em que minha frota veio!!!
     - VAMOS !!!
     """)
 
-    anw = input("(você vai ? / 1 -> sim / 2 -> não)")
-    if anw == 1:
-        navio(Player)
-    elif anw == 2:
-        terra(Player)
+    anw = input("(você vai ? / 1 -> sim / 2 -> não) ")
+    if anw == "1":
+        navio(player)
+    elif anw == "2":
+        terra(player)
+    else:
+        print("você hesita... e fica parado.")
 
-def navio(Player):
-    print("WELCOME ABOARD HAHAHAHAHAHAHAHAHAHAHAHH")
+def navio(player):
+    print("\nvocê pula na água e nada com tudo que tem...")
+    npc = criarNPC(player.exp)
+    print(f"um {npc['nome']} aparece no caminho!\n")
+    iniciarBatalha(player, npc)
+    if player.hp > 0:
+        print("WELCOME ABOARD HAHAHAHAHAHAHAHAHAHAHAHH")
 
-def terra(Player):
+def terra(player):
     print("U BETTER RUN HAHHHAHHAHAHAHAH")
+
+if __name__ == "__main__":
+    inicio()
