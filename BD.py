@@ -62,3 +62,16 @@ connection.commit()
 def spawn_monster(cursor):
     cursor.execute("SELECT * FROM usuarios ORDER BY RANDOM() LIMIT 1")
     return cursor.fetchone()
+
+npc_data = spawn_monster(cursor)
+
+npc = {
+    "id": npc_data[0],
+    "nome": npc_data[1],
+    "classe": npc_data[2],
+    "strong": npc_data[3],
+    "intelligence": npc_data[4],
+    "hp": npc_data[5],
+    "furtive": npc_data[6],
+    "charisma": npc_data[7]
+}

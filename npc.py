@@ -1,13 +1,10 @@
-from player import player
 from random import randint
 
 listaNPC = []
 
-def criarNPC():
-    if player['exp']==0:
-         level = randint(0,10)
+def criarNPC(player_exp=0):
+    level = randint(1, 10)
 
-    
     novoNPC = {
         "nome": f"Monstro #{level}",
         "level": level,
@@ -18,13 +15,11 @@ def criarNPC():
     }
     return novoNPC
 
-def criarNPCs(n_NPCS):
+def criarNPCs(n_NPCS, player_exp=0):
     for x in range(n_NPCS):
-        listaNPC.append(criarNPC())
+        listaNPC.append(criarNPC(player_exp))
 
-criarNPCs(5)
-
-def imprmirNPCs():
+def imprimirNPCs():
     for npc in listaNPC:
         print(
             f"Nome: {npc['nome']} // Level: {npc['level']} // Dano: {npc['dano']} // HP: {npc['hp']}"
